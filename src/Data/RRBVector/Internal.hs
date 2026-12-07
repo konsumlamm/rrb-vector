@@ -871,7 +871,10 @@ Root size sh tree |> x
         in if newShift > sh then min else newShift
     computeShift _ sh min (Unbalanced arr sizes) =
         let lastIdx = length arr - 1
-            sz' = indexPrimArray sizes lastIdx - indexPrimArray sizes (lastIdx - 1) -- the size of the last subtree
+            -- the size of the last subtree
+            sz' = if lastIdx == 0
+                then indexPrimArray sizes lastIdx
+                else indexPrimArray sizes lastIdx - indexPrimArray sizes (lastIdx - 1)
             newMin = if length arr < blockSize then sh else min
         in computeShift sz' (down sh) newMin (A.last arr)
     computeShift _ _ min (Leaf arr) = if length arr < blockSize then 0 else min
