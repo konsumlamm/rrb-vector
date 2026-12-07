@@ -15,7 +15,7 @@ import Data.Primitive.PrimArray
 -- | A mutable 'Int' reference.
 newtype IntRef s = IntRef (MutablePrimArray s Int)
 
--- | \(O(1)\). Create a new 'IntRef' that is initialized with @0@.
+-- | \(O(1)\). Create a new 'IntRef' that is initialized with the given 'Int'.
 newIntRef :: Int -> ST s (IntRef s)
 newIntRef i = do
     arr <- newPrimArray 1
