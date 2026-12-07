@@ -690,7 +690,7 @@ insertAt i x v = let (left, right) = splitAt i v in (left |> x) >< right
 -- | \(O(\log n)\). Delete the element at the given index.
 -- If the index is out of range, return the original vector.
 deleteAt :: Int -> Vector a -> Vector a
-deleteAt i v = let (left, right) = splitAt (i + 1) v in take i left >< right
+deleteAt i v = take i v >< drop (i + 1) v
 
 -- | \(O(n)\). Find the first index from the left that satisfies the predicate.
 --
